@@ -1,3 +1,4 @@
+
 const categoryKeys = [
   ['all', 'catAll'],
   ['hair', 'catHair'],
@@ -9,12 +10,15 @@ const categoryKeys = [
 
 export default function ServiceCategories({ activeCategory, onSelect, t }) {
   return (
-    <div id="categoryTabs" className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 no-scrollbar" role="tablist" aria-label="Service Categories">
+    <div
+      id="categoryTabs"
+      className="flex items-center gap-6 sm:gap-8 overflow-x-auto border-b border-[#E9DFE2] no-scrollbar"
+      role="tablist"
+      aria-label="Service Categories"
+    >
       {categoryKeys.map(([id, key]) => {
         const active = activeCategory === id;
-        const classes = active
-          ? 'bg-burgundy text-white shadow-sm border-burgundy'
-          : 'bg-cream text-deepwine hover:bg-softpink/70 border-champagne/40';
+
         return (
           <button
             key={id}
@@ -22,9 +26,17 @@ export default function ServiceCategories({ activeCategory, onSelect, t }) {
             role="tab"
             aria-selected={active}
             onClick={() => onSelect(id)}
-            className={`shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${classes}`}
+            className={`relative shrink-0 py-3 text-sm font-medium transition-colors ${
+              active
+                ? 'text-burgundy'
+                : 'text-[#78666D] hover:text-deepwine'
+            }`}
           >
             {t[key]}
+
+            {active && (
+              <span className="absolute bottom-0 left-0 w-full h-[2px] bg-burgundy" />
+            )}
           </button>
         );
       })}

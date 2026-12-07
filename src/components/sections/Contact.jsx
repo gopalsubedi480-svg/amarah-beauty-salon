@@ -18,9 +18,11 @@ export default function Contact({ t }) {
                 className="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-base shadow-lg transition-all"
               >
                 <WhatsappIcon />
-                <span>{t.whatsappCtaBtn}</span>
+                <span>{t.contactWhatsappCta}</span>
               </a>
-              <span dir="ltr" className="text-sm font-semibold text-champagneLight text-center lg:text-end">Call / WhatsApp: +971 50 117 2954</span>
+              <span className="text-sm font-semibold text-champagneLight text-center lg:text-end">
+                {t.contactPhoneLabel}: <span dir="ltr">+971 50 117 2954</span>
+              </span>
             </div>
           </div>
         </div>

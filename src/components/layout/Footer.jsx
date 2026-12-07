@@ -61,7 +61,7 @@ export default function Footer({ t, onToggleLanguage, onNavigate, onFilterCatego
             <h4 className="font-display text-lg font-bold text-champagne">{t.footerContactTitle}</h4>
             <p className="text-sm text-softpink/85">{t.footerRegion}</p>
             <p className="text-sm font-semibold text-champagneLight">
-              WhatsApp: <a dir="ltr" href="https://wa.me/971501172954" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">+971 50 117 2954</a>
+              {t.footerWhatsappLabel}: <a dir="ltr" href="https://wa.me/971501172954" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">+971 50 117 2954</a>
             </p>
             <ul className="space-y-2 text-sm text-softpink/80 pt-2">
               <li><button type="button" onClick={() => onNavigate('privacy')} className="hover:text-champagne underline transition-colors cursor-pointer">{t.privacyLink}</button></li>

@@ -30,18 +30,13 @@ export default function WhyChooseAmarah({ t }) {
       <div className="pointer-events-none absolute -bottom-32 -end-32 w-96 h-96 rounded-full bg-burgundy/25 blur-3xl" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-champagne bg-white/10 px-4 py-1.5 rounded-full mb-3 border border-champagne/30">{t.whyEyebrow}</span>
           <h2 className="font-display text-3xl sm:text-5xl font-bold text-white mb-4">{t.whyHeading}</h2>
           <p className="text-sm sm:text-base text-softpink/85 leading-relaxed">{t.whySubheading}</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
           {reasons.map(({ title, description, icon }) => (
-            <div key={title} className="bg-white/5 backdrop-blur-sm border border-champagne/25 rounded-2xl p-6 hover:border-champagne/60 transition-colors">
-              <div className="w-12 h-12 rounded-2xl bg-champagne/15 text-champagne flex items-center justify-center mb-4">
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" d={icon} />
-                </svg>
-              </div>
+            <div key={title} className="bg-white/5 backdrop-blur-sm border border-champagne/25 rounded-2xl p-6">
+             
               <h3 className="font-display text-xl font-bold text-champagneLight mb-2">{t[title]}</h3>
               <p className="text-sm text-softpink/80 leading-relaxed">{t[description]}</p>
             </div>

@@ -1,6 +1,6 @@
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import BookingForm from './BookingForm.jsx';
-import BookingSummary from './BookingSummary.jsx';
+import MessagingCard from './MessagingCard.jsx';
 
 export default function BookingSection({ booking }) {
   const { t } = useLanguage();
@@ -31,7 +31,7 @@ export default function BookingSection({ booking }) {
               </div>
               <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 w-full md:w-auto shrink-0">
                 <a id="reopenWhatsappLink" href={booking.preparedUrl} target="_blank" rel="noopener noreferrer" className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-bold shadow-md transition-colors">
-                  <span>{t.openWhatsappAgainBtn}</span>
+                  <span>{t.reopenBookingRequestBtn}</span>
                 </a>
                 <button type="button" onClick={booking.copyPreparedMessage} className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-softpink hover:bg-burgundy hover:text-white text-burgundy text-sm font-semibold transition-colors cursor-pointer">
                   <span id="copyMsgBtnLabel">{booking.copyComplete ? t.copiedMessageBtn : t.copyMessageBtn}</span>
@@ -43,7 +43,7 @@ export default function BookingSection({ booking }) {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <BookingForm booking={booking} />
-          <BookingSummary services={booking.selectedServices} form={booking.form} />
+          <MessagingCard />
         </div>
       </div>
     </section>

@@ -19,8 +19,8 @@ export const services = [
           ar: 'صبغة جذور الشعر مع ماسك للشعر'
         },
         description: {
-          en: 'Seamless root touch-up coverage paired with a deeply nourishing hair mask for vibrant, healthy shine.',
-          ar: 'تغطية مثالية لجذور الشعر مع ماسك مغذي بعمق لمنح شعرك لمعاناً وحيوية صحية.'
+          en: 'Root colour application followed by a nourishing hair mask.',
+          ar: 'صبغة لجذور الشعر تتبعها عناية بقناع للشعر.'
         },
         includes: {
           en: ['Root Colour Application', 'Nourishing Hair Mask'],
@@ -39,8 +39,8 @@ export const services = [
           ar: 'صبغة شعر كاملة مع ماسك وقص أطراف الشعر'
         },
         description: {
-          en: 'Rich, even full-length hair colour refreshed with a restorative hair mask and neat ends trim.',
-          ar: 'صبغة كاملة غنية ومتجانسة للشعر مع ماسك مرمم وقص أطراف الشعر لإطلالة متجددة.'
+          en: 'Full-length hair colour with a conditioning mask and trim.',
+          ar: 'صبغة كاملة للشعر مع ماسك وقص للأطراف.'
         },
         includes: {
           en: ['Full Hair Colour', 'Deep Conditioning Hair Mask', 'Hair Trim'],
@@ -59,8 +59,8 @@ export const services = [
           ar: 'باقة كيرا ماجيك المتكاملة'
         },
         description: {
-          en: 'Our signature all-in-one beauty makeover combining full hair colour, restorative mask, precision haircut, and eyebrow threading.',
-          ar: 'باقتنا المتكاملة للتألق: صبغة شعر كاملة، ماسك مغذي، قص شعر احترافي، وحف الحواجب بالخيط.'
+          en: 'A package with full hair colour, a hair mask, haircut and eyebrow threading.',
+          ar: 'باقة تشمل صبغة كاملة وماسكاً للشعر وقصاً وحفاً للحواجب بالخيط.'
         },
         includes: {
           en: ['Full Hair Colour', 'Hair Mask', 'Hair Cut', 'Eyebrow Threading'],
@@ -79,8 +79,8 @@ export const services = [
           ar: 'تمليس الشعر (ريبوندينج) مع ماسك الكيراتين وحف وقص الأطراف'
         },
         description: {
-          en: 'Sleek, pin-straight hair transformation enriched with a keratin mask, eyebrow threading, and precision trim.',
-          ar: 'تحول متكامل لشعر أملس وناعم مع ماسك الكيراتين المغذي وحف الحواجب وقص أطراف الشعر.'
+          en: 'Hair rebonding with a keratin mask, eyebrow threading and a trim.',
+          ar: 'ريبوندينغ للشعر مع ماسك كيراتين وحف للحواجب بالخيط وقص للأطراف.'
         },
         includes: {
           en: ['Hair Rebonding', 'Keratin Mask', 'Threading', 'Hair Trim'],
@@ -99,8 +99,8 @@ export const services = [
           ar: 'علاج البروتين للشعر مع تأثير التمليس وقص الأطراف'
         },
         description: {
-          en: 'Intensive protein infusion that tames frizz, strengthens strands, adds sleek straightening, and finishes with a trim.',
-          ar: 'علاج مكثف بالبروتين يقوي الشعر ويمنحه نعومة وانسيابية فائقة مع قص الأطراف.'
+          en: 'Protein treatment with a straightening effect, followed by a trim.',
+          ar: 'علاج بروتين للشعر بتأثير التمليس يتبعه قص للأطراف.'
         },
         includes: {
           en: ['Protein Straightening Treatment', 'Hair Trim'],
@@ -119,8 +119,8 @@ export const services = [
           ar: 'علاج الكافيار للشعر (لتساقط الشعر وصحة فروة الرأس)'
         },
         description: {
-          en: 'Revitalizing caviar scalp & hair therapy designed to reduce hair fall and nourish roots, paired with full colour and haircut.',
-          ar: 'علاج الكافيار لتغذية فروة الرأس والحد من تساقط الشعر، يشمل صبغة شعر كاملة وقص الشعر.'
+          en: 'Caviar hair and scalp treatment with full hair colour and a haircut.',
+          ar: 'علاج للشعر وفروة الرأس بالكافيار مع صبغة كاملة وقص للشعر.'
         },
         includes: {
           en: ['Caviar Scalp & Hair Treatment', 'Full Hair Colour', 'Hair Cut'],
@@ -139,8 +139,8 @@ export const services = [
           ar: 'غسيل الشعر وسشوار (لأي طول شعر)'
         },
         description: {
-          en: 'Refreshing hair wash followed by voluminous blow-dry or glamorous curly styling for any hair length.',
-          ar: 'غسيل منعش للشعر يتبعه سشوار احترافي أو تصفيف كيرلي جذاب لجميع أطوال الشعر.'
+          en: 'Hair wash followed by a blow-dry, with curly styling available.',
+          ar: 'غسل للشعر يتبعه سشوار، مع إمكانية اختيار التصفيف المجعد.'
         },
         includes: {
           en: ['Hair Wash', 'Blow-Dry (Any Hair Length)', 'Curly Styling Option'],
@@ -161,8 +161,8 @@ export const services = [
           ar: 'إزالة شعر الجسم بالكامل بالشمع (واكس)'
         },
         description: {
-          en: 'Gentle, hygienic full-body waxing performed at home for silky-smooth, radiant skin.',
-          ar: 'إزالة شعر الجسم بالكامل بلطف ونظافة تامة في منزلك لبشرة ناعمة كالحرير.'
+          en: 'At-home waxing for the arms, legs and underarms, with after-care.',
+          ar: 'إزالة شعر الذراعين والساقين وتحت الإبطين بالشمع في المنزل، مع عناية بعد الجلسة.'
         },
         includes: {
           en: ['Full Arms & Legs', 'Underarms', 'Soothing After-Care'],
@@ -181,8 +181,8 @@ export const services = [
           ar: 'إزالة شعر منطقة البكيني بالشمع'
         },
         description: {
-          en: 'Discreet, comfortable, and hygienic bikini waxing using gentle salon-grade wax.',
-          ar: 'خدمة مريحة وخاصة باستخدام شمع لطيف وعالي الجودة لبشرة ناعمة.'
+          en: 'Bikini waxing with single-use supplies and wax for sensitive skin.',
+          ar: 'إزالة شعر البكيني بالشمع باستخدام مستلزمات أحادية الاستخدام وشمع للبشرة الحساسة.'
         },
         includes: {
           en: ['Hygienic Single-Use Supplies', 'Gentle Sensitive-Skin Wax'],
@@ -203,8 +203,8 @@ export const services = [
           ar: 'مانيكير وباديكير وسبا للقدمين'
         },
         description: {
-          en: 'Complete nail shaping, cuticle care, exfoliating foot spa scrub, and classic polish for soft hands and feet.',
-          ar: 'تشكيل الأظافر، العناية بالجلد المحيط، تقشير وسبا مريح للقدمين، وطلاء أظافر أنيق.'
+          en: 'Nail shaping and cuticle care with a foot scrub, foot spa and classic polish.',
+          ar: 'تشكيل الأظافر والعناية بالجلد المحيط مع تقشير القدمين وسبا وطلاء كلاسيكي.'
         },
         includes: {
           en: ['Classic Manicure', 'Classic Pedicure', 'Relaxing Foot Spa'],
@@ -223,8 +223,8 @@ export const services = [
           ar: 'طلاء أظافر جل – لليدين والقدمين'
         },
         description: {
-          en: 'High-gloss, chip-resistant UV gel colour applied with precision for both hands and feet.',
-          ar: 'طلاء جل لامع ومقاوم للتقشر يدوم طويلاً لليدين والقدمين بدقة عالية.'
+          en: 'UV gel polish for hands and feet, with nail preparation and shaping.',
+          ar: 'طلاء جل لليدين والقدمين مع تحضير الأظافر وتشكيلها.'
         },
         includes: {
           en: ['Nail Prep & Shaping', 'Hands Gel Polish', 'Feet Gel Polish'],
@@ -245,8 +245,8 @@ export const services = [
           ar: 'قص الشعر وتصفيفه'
         },
         description: {
-          en: 'Tailored haircuts, layers, trims, and occasion styling customized to suit your face shape and hair texture.',
-          ar: 'قصات شعر عصرية، مدرجات، وتصفيف للمناسبات مصمم خصيصاً ليناسب ملامحك ونوع شعرك.'
+          en: 'Haircuts, layers, trims and occasion styling suited to your requested look.',
+          ar: 'قصات وطبقات وتشذيب وتصفيف للمناسبات بحسب الإطلالة التي تطلبينها.'
         },
         includes: { en: [], ar: [] }
       },
@@ -262,8 +262,8 @@ export const services = [
           ar: 'صبغات الشعر والهايلايت'
         },
         description: {
-          en: 'Dimensional highlights, balayage, lowlights, and custom colour shades tailored to your hair length and desired tone.',
-          ar: 'هايلايت، بالياج، وألوان شعر مخصصة حسب طول شعرك والدرجة المطلوبة.'
+          en: 'Highlights, balayage, lowlights and custom colour planned around your hair length and preferred tone.',
+          ar: 'هايلايت وبالياج وخصلات داكنة وألوان مخصصة بحسب طول الشعر والدرجة المطلوبة.'
         },
         includes: { en: [], ar: [] }
       },
@@ -279,8 +279,8 @@ export const services = [
           ar: 'علاج الكيراتين والبروتين'
         },
         description: {
-          en: 'Smooth and Shiny Hair. Deep restorative keratin and protein therapy customized by hair length and volume.',
-          ar: 'شعر ناعم ولامع. علاج عميق بالكيراتين والبروتين مخصص حسب طول وكثافة الشعر.'
+          en: 'Keratin and protein treatment tailored to your hair length and volume.',
+          ar: 'علاج بالكيراتين والبروتين يُختار بحسب طول الشعر وكثافته.'
         },
         includes: { en: [], ar: [] }
       },
@@ -296,8 +296,8 @@ export const services = [
           ar: 'علاجات تنظيف ونضارة البشرة (فيشل)'
         },
         description: {
-          en: 'Cleanse, Rejuvenate and Glow. Purifying and hydrating facial care tailored to your skin type.',
-          ar: 'تنظيف وتجديد ونضارة. جلسات عناية وتنظيف عميق للبشرة تناسب نوع بشرتك.'
+          en: 'Cleansing and hydrating facial care suited to your skin type.',
+          ar: 'تنظيف وترطيب للبشرة بحسب نوعها.'
         },
         includes: { en: [], ar: [] }
       },
@@ -313,8 +313,8 @@ export const services = [
           ar: 'مانيكير وباديكير'
         },
         description: {
-          en: 'Hand and Foot Care. Complete nail grooming, cuticle conditioning, and polish options at home.',
-          ar: 'عناية متكاملة باليدين والقدمين وتشذيب الأظافر في راحة منزلك.'
+          en: 'At-home nail care, cuticle conditioning and polish options.',
+          ar: 'عناية بالأظافر والجلد المحيط وخيارات للطلاء في المنزل.'
         },
         includes: { en: [], ar: [] }
       },
@@ -330,8 +330,8 @@ export const services = [
           ar: 'إزالة الشعر بالشمع (واكس)'
         },
         description: {
-          en: 'Smooth and Long-Lasting. Custom area waxing (arms, legs, face, or half-body) tailored to your preference.',
-          ar: 'نعومة تدوم طويلاً. خدمات إزالة الشعر بالشمع لمناطق محددة حسب رغبتك.'
+          en: 'Waxing for selected areas, including arms, legs, face or half-body.',
+          ar: 'إزالة الشعر بالشمع لمناطق تختارينها، مثل الذراعين أو الساقين أو الوجه أو نصف الجسم.'
         },
         includes: { en: [], ar: [] }
       },
@@ -347,8 +347,8 @@ export const services = [
           ar: 'تشكيل وصبغ الحواجب'
         },
         description: {
-          en: 'Precision brow shaping, threading, and natural tinting to frame and enhance your features.',
-          ar: 'تحديد وتشذيب الحواجب بدقة مع صبغة طبيعية لإبراز جمال عينيك.'
+          en: 'Eyebrow shaping by threading and tinting.',
+          ar: 'تشكيل الحواجب بالخيط مع صبغها.'
         },
         includes: { en: [], ar: [] }
       },
@@ -364,8 +364,8 @@ export const services = [
           ar: 'الحمام المغربي والمساج الاسترخائي'
         },
         description: {
-          en: 'Traditional Moroccan hammam exfoliation with authentic black soap and soothing body massage at home.',
-          ar: 'حمام مغربي تقليدي بالصابون البلدي لتقشير وتنعيم الجسم مع مساج مريح في منزلك.'
+          en: 'Traditional Moroccan bath exfoliation with black soap, followed by a body massage at home.',
+          ar: 'تقشير تقليدي للحمام المغربي بالصابون البلدي، يتبعه مساج للجسم في المنزل.'
         },
         includes: { en: [], ar: [] }
       }

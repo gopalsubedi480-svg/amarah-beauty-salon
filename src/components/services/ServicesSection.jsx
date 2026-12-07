@@ -25,7 +25,6 @@ export default function ServicesSection({ booking }) {
     <section id="services" className="py-16 sm:py-24 bg-cream">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-burgundy bg-softpink px-4 py-1.5 rounded-full mb-3">{t.servicesEyebrow}</span>
           <h2 className="font-display text-3xl sm:text-5xl font-bold text-deepwine mb-4">{t.servicesHeading}</h2>
           <p className="text-sm sm:text-base text-[#563041] leading-relaxed">{t.servicesSubheading}</p>
         </div>
@@ -38,7 +37,6 @@ export default function ServicesSection({ booking }) {
         <div className="flex flex-wrap items-center justify-between gap-2 mb-6 text-xs sm:text-sm text-[#5B3546]">
           <p id="servicesCountLabel" className="font-medium">{t.showingCount(booking.filteredServices.length)}</p>
           <p className="inline-flex items-center gap-1.5 font-medium text-burgundy">
-            <span className="w-1.5 h-1.5 rounded-full bg-champagne" />
             <span>{t.currencyNote}</span>
           </p>
         </div>
