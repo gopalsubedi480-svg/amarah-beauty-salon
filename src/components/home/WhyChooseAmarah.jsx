@@ -36,7 +36,6 @@ export default function WhyChooseAmarah({ t }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
           {reasons.map(({ title, description, icon }) => (
             <div key={title} className="bg-white/5 backdrop-blur-sm border border-champagne/25 rounded-2xl p-6">
-             
               <h3 className="font-display text-xl font-bold text-champagneLight mb-2">{t[title]}</h3>
               <p className="text-sm text-softpink/80 leading-relaxed">{t[description]}</p>
             </div>
