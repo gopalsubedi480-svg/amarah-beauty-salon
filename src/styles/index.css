@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html[lang='en'] body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+html[lang='en'] .font-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+html[lang='ar'] body {
+  font-family: 'Tajawal', system-ui, sans-serif;
+}
+
+html[lang='ar'] .font-display {
+  font-family: 'Amiri', Georgia, serif;
+}
+
+.gold-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(214, 180, 106, 0.65) 50%, transparent 100%);
+}
+
+.service-card {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -10px rgba(89, 10, 45, 0.16);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF9F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D6B46A;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #850B3D;
+}
