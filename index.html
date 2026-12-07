@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" dir="ltr" class="scroll-smooth">
 <head>
@@ -1071,6 +1070,53 @@
   </div>
 
   <!-- =====================================================================
+       RETURN-FROM-WHATSAPP POPUP MODAL
+  ====================================================================== -->
+  <div
+    id="returnWhatsappModal"
+    class="hidden fixed inset-0 z-50 bg-luxuryDark/80 backdrop-blur-sm p-4 flex items-center justify-center"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="returnModalTitle"
+  >
+    <div class="w-full max-w-md bg-white rounded-[1.75rem] p-6 sm:p-8 shadow-2xl border-2 border-champagne text-center space-y-4">
+      <div class="w-16 h-16 rounded-full bg-softpink text-burgundy flex items-center justify-center mx-auto border border-champagne/60">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900" data-i18n="statusAwaitingBadge">
+        Status: Awaiting Owner Confirmation
+      </span>
+      <h3 id="returnModalTitle" class="font-display text-2xl sm:text-3xl font-bold text-deepwine" data-i18n="returnPopupTitle">
+        Thank You for Your Request!
+      </h3>
+      <p class="text-sm sm:text-base text-[#4E2A3A] leading-relaxed" data-i18n="returnPopupBody">
+        If you sent your WhatsApp message, our team will reply shortly to confirm your appointment. Didn't send it yet? Tap "Open WhatsApp Again" below.
+      </p>
+      <div class="flex flex-col gap-2.5 pt-1">
+        <a
+          id="returnReopenLink"
+          href="https://wa.me/971501172954"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full py-3 px-6 rounded-full text-sm font-bold text-white bg-[#25D366] hover:bg-[#1EBE5D] shadow-md transition-colors"
+        >
+          <span data-i18n="openWhatsappAgainBtn">Open WhatsApp Again</span>
+        </a>
+        <button
+          type="button"
+          onclick="dismissReturnPopupAndReset()"
+          class="w-full py-3 px-6 rounded-full text-sm font-bold text-white bg-gradient-to-r from-burgundy to-deepwine hover:opacity-95 shadow-md transition-all cursor-pointer"
+          data-i18n="returnPopupBtn"
+        >
+          Okay, Got It
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
        LEGAL / POLICY VIEW (PRIVACY POLICY & TERMS AND CONDITIONS)
   ====================================================================== -->
   <section id="legalDocumentView" class="hidden py-16 sm:py-24 bg-cream min-h-[70vh]">
@@ -1667,6 +1713,9 @@
         statusAwaitingBadge: 'Status: Awaiting Owner Confirmation',
         confirmTitle: 'Your appointment request is ready in WhatsApp!',
         confirmBody: 'Your appointment request is ready in WhatsApp. Please send the message and wait for confirmation from our team. Your slot is reserved only after our owner confirms availability.',
+        returnPopupTitle: 'Thank You for Your Request!',
+        returnPopupBody: 'If you sent your WhatsApp message, our team will reply shortly to confirm your appointment. Didn\'t send it yet? Tap "Open WhatsApp Again" below.',
+        returnPopupBtn: 'Okay, Got It',
         openWhatsappAgainBtn: 'Open WhatsApp Again',
         copyMessageBtn: 'Copy Message',
         copiedMessageBtn: 'Copied!',
@@ -1853,6 +1902,9 @@
         statusAwaitingBadge: 'الحالة: بانتظار تأكيد صاحبة الصالون',
         confirmTitle: 'طلب موعدك جاهز الآن في واتساب!',
         confirmBody: 'طلب موعدك جاهز في واتساب. يرجى إرسال الرسالة وانتظار التأكيد من فريقنا. يتم اعتماد الموعد بعد تأكيد الإدارة.',
+        returnPopupTitle: 'شكراً لطلبكِ!',
+        returnPopupBody: 'إذا أرسلتِ رسالة واتساب، سيرد عليكِ فريقنا قريباً لتأكيد موعدكِ. لم ترسلي الرسالة بعد؟ اضغطي "فتح واتساب مرة أخرى" أدناه.',
+        returnPopupBtn: 'حسناً، فهمت',
         openWhatsappAgainBtn: 'فتح واتساب مرة أخرى',
         copyMessageBtn: 'نسخ نص الرسالة',
         copiedMessageBtn: 'تم النسخ!',
@@ -1966,6 +2018,8 @@
     let selectedCardServiceIds = [];
     let lastPreparedWhatsappText = '';
     let lastPreparedWhatsappUrl = `https://wa.me/${SALON_CONFIG.whatsappNumber}`;
+    let awaitingWhatsappReturn = false;
+    let whatsappLaunchedAt = 0;
 
     /**
      * =====================================================================
@@ -2604,6 +2658,51 @@
       }
     }
 
+    function triggerWhatsappLaunch(url) {
+      awaitingWhatsappReturn = true;
+      whatsappLaunchedAt = Date.now();
+      const reopenLink = document.getElementById('reopenWhatsappLink');
+      const returnReopenLink = document.getElementById('returnReopenLink');
+      if (reopenLink) reopenLink.href = url;
+      if (returnReopenLink) returnReopenLink.href = url;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function openReturnWhatsappPopup() {
+      if (!awaitingWhatsappReturn) return;
+      awaitingWhatsappReturn = false;
+      closeBookingModal();
+      const modal = document.getElementById('returnWhatsappModal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function dismissReturnPopupAndReset() {
+      const modal = document.getElementById('returnWhatsappModal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (
+        document.visibilityState === 'visible' &&
+        awaitingWhatsappReturn &&
+        Date.now() - whatsappLaunchedAt > 1200
+      ) {
+        openReturnWhatsappPopup();
+      }
+    });
+
+    window.addEventListener('focus', function () {
+      if (awaitingWhatsappReturn && Date.now() - whatsappLaunchedAt > 2000) {
+        setTimeout(() => {
+          if (document.visibilityState === 'visible' && awaitingWhatsappReturn) {
+            openReturnWhatsappPopup();
+          }
+        }, 250);
+      }
+    });
+
     document.getElementById('appointmentForm').addEventListener('submit', function (e) {
       e.preventDefault();
       const t = TRANSLATIONS[currentLang];
@@ -2721,12 +2820,10 @@
       lastPreparedWhatsappUrl = whatsappUrl;
 
       const confirmationPanel = document.getElementById('bookingConfirmationPanel');
-      const reopenLink = document.getElementById('reopenWhatsappLink');
-      reopenLink.href = whatsappUrl;
       confirmationPanel.classList.remove('hidden');
       confirmationPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      triggerWhatsappLaunch(whatsappUrl);
     });
 
     document.getElementById('modalAppointmentForm').addEventListener('submit', function (e) {
@@ -2838,7 +2935,7 @@
       lastPreparedWhatsappUrl = whatsappUrl;
 
       document.getElementById('modalConfirmationBanner').classList.remove('hidden');
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      triggerWhatsappLaunch(whatsappUrl);
     });
 
     function copyPreparedWhatsappMessage() {
@@ -2936,4 +3033,3 @@
   </script>
 </body>
 </html>
-```
