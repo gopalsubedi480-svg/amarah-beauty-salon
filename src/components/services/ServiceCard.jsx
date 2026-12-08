@@ -5,16 +5,14 @@ export default function ServiceCard({ service, selected, onToggle, onBook }) {
   const { language, t } = useLanguage();
   const name = service.name[language];
   const price = formatServicePriceBadge(service, language, t);
-  const borderClass = selected ? 'border-2 border-burgundy ring-2 ring-champagne/60' : 'border border-softpink';
-  const buttonClass = selected
-    ? 'bg-burgundy text-white border-burgundy shadow-md'
-    : 'bg-white text-burgundy hover:bg-softpink/70 border-burgundy/30';
+ 
+
   const badgeClass = service.priceType === 'quote'
     ? 'bg-softpink text-burgundy border border-burgundy/25'
     : 'bg-gradient-to-r from-burgundy to-deepwine text-white border border-champagne/50 shadow-sm';
 
   return (
-    <article className={`service-card bg-white rounded-[1.25rem] overflow-hidden ${borderClass} shadow-soft-luxury flex flex-col justify-between`}>
+    <article className={`service-card bg-white rounded-[1.25rem] overflow-hidden shadow-soft-luxury flex flex-col justify-between`}>
       <div>
         <div className="relative h-52 bg-softpink/50 overflow-hidden">
           <img

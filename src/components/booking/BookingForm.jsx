@@ -1,48 +1,109 @@
+
 import { services } from '../../data/services.js';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { formatServicePriceBadge } from '../../utils/priceCalculator.js';
 import { WhatsappIcon } from '../sections/Contact.jsx';
 
 const fieldStyles = {
-  main: 'w-full px-4 py-3 rounded-xl bg-cream border border-champagne/60 text-sm text-deepwine focus:outline-none focus:ring-2 focus:ring-burgundy/40 focus:border-burgundy',
-  modal: 'w-full px-3.5 py-2.5 rounded-xl bg-cream border border-champagne/60 text-sm text-deepwine focus:outline-none focus:ring-2 focus:ring-burgundy/40 focus:border-burgundy',
+  main: 'w-full px-4 py-3 rounded-md border border-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-burgundy transition-colors',
+  modal: 'w-full px-3.5 py-2.5 rounded-md border border-gray-300 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-burgundy transition-colors',
 };
 
 function ErrorMessage({ children }) {
-  return children ? <p className="text-xs text-red-600 font-medium mt-1">{children}</p> : null;
+  return children ? (
+    <p className="mt-1 text-xs text-red-600">{children}</p>
+  ) : null;
 }
 
 export default function BookingForm({ booking, modal = false }) {
   const { language, t } = useLanguage();
+
   const values = modal ? booking.modalForm : booking.form;
   const size = modal ? 'modal' : 'main';
+
   const fieldIds = modal
-    ? { name: 'modalCustName', phone: 'modalCustPhone', location: 'modalCustLocation', PrefLang: 'modalPrefLang', ApptDate: 'modalApptDate', ApptTime: 'modalApptTime', ApptNotes: 'modalApptNotes' }
-    : { name: 'custName', phone: 'custPhone', location: 'custLocation', PrefLang: 'prefLang', ApptDate: 'apptDate', ApptTime: 'apptTime', ApptNotes: 'apptNotes', PrimaryService: 'primaryServiceSelect' };
+    ? {
+        name: 'modalCustName',
+        phone: 'modalCustPhone',
+        location: 'modalCustLocation',
+        PrefLang: 'modalPrefLang',
+        ApptDate: 'modalApptDate',
+        ApptTime: 'modalApptTime',
+        ApptNotes: 'modalApptNotes',
+      }
+    : {
+        name: 'custName',
+        phone: 'custPhone',
+        location: 'custLocation',
+        PrefLang: 'prefLang',
+        ApptDate: 'apptDate',
+        ApptTime: 'apptTime',
+        ApptNotes: 'apptNotes',
+        PrimaryService: 'primaryServiceSelect',
+      };
+
   const errorIds = modal
-    ? { Name: 'modalName', Phone: 'modalPhone', Location: 'modalLocation', Date: 'modalDate', Time: 'modalTime' }
-    : { Name: 'custName', Phone: 'custPhone', Location: 'custLocation', PrimaryService: 'primaryService', Date: 'apptDate', Time: 'apptTime' };
+    ? {
+        Name: 'modalName',
+        Phone: 'modalPhone',
+        Location: 'modalLocation',
+        Date: 'modalDate',
+        Time: 'modalTime',
+      }
+    : {
+        Name: 'custName',
+        Phone: 'custPhone',
+        Location: 'custLocation',
+        PrimaryService: 'primaryService',
+        Date: 'apptDate',
+        Time: 'apptTime',
+      };
+
   const id = (name) => fieldIds[name] || name;
   const error = (key) => booking.fieldErrors[errorIds[key]];
   const errorKey = (key) => errorIds[key];
   const setValue = (key, value) => booking.updateForm(key, value, modal);
-  const translatedServicePrice = (service) => formatServicePriceBadge(service, language, t);
 
-  function inputField({ key, labelKey, type = 'text', placeholder, maxLength, required = true, dir, errorName }) {
+  const translatedServicePrice = (service) =>
+    formatServicePriceBadge(service, language, t);
+
+  function inputField({
+    key,
+    labelKey,
+    type = 'text',
+    placeholder,
+    maxLength,
+    required = true,
+    dir,
+    errorName,
+  }) {
     const fieldId = id(key);
     const fieldError = error(errorName);
+
     return (
       <div>
-        <label htmlFor={fieldId} className={`block ${modal ? 'text-xs sm:text-sm mb-1' : 'text-sm mb-1.5'} font-semibold text-deepwine`}>
-          <span>{t[labelKey]}</span>{required && <> <span className="text-burgundy">*</span></>}
+        <label
+          htmlFor={fieldId}
+          className="block text-sm font-medium text-gray-800 mb-1.5"
+        >
+          {t[labelKey]}
+          {required && <span className="text-burgundy ml-1">*</span>}
         </label>
+
         <input
           id={fieldId}
           name={!modal ? fieldIds[key] : undefined}
           type={type}
+          inputMode={key === 'phone' ? 'numeric' : undefined}
+          pattern={key === 'phone' ? '[0-9]*' : undefined}
           value={values[key]}
           onChange={(event) => {
-            setValue(key, event.target.value);
+            const value =
+              key === 'phone'
+                ? event.target.value.replace(/\D/g, '')
+                : event.target.value;
+
+            setValue(key, value);
             booking.clearError(errorKey(errorName));
           }}
           required={required}
@@ -52,6 +113,7 @@ export default function BookingForm({ booking, modal = false }) {
           className={`${fieldStyles[size]} ${dir === 'ltr' ? 'text-start' : ''}`}
           aria-invalid={Boolean(fieldError)}
         />
+
         <ErrorMessage>{fieldError}</ErrorMessage>
       </div>
     );
@@ -64,28 +126,65 @@ export default function BookingForm({ booking, modal = false }) {
       id={modal ? 'modalAppointmentForm' : 'appointmentForm'}
       noValidate
       onSubmit={modal ? booking.submitModalForm : booking.submitMainForm}
-      className={modal ? 'space-y-4' : 'lg:col-span-7 bg-white rounded-[1.75rem] p-6 sm:p-8 shadow-soft-luxury border border-softpink space-y-6'}
+      className={
+        modal
+          ? 'space-y-5'
+          : 'w-full max-w-4xl mx-auto bg-white border border-gray-200 rounded-lg p-5 sm:p-7 lg:p-9 space-y-7'
+      }
     >
       {!modal && (
-        <div className="border-b border-softpink pb-4">
-          <h3 className="font-display text-2xl font-bold text-deepwine">{t.formSectionCustomer}</h3>
+        <div className="pb-4 border-b border-gray-200">
+          <h3 className="text-xl font-semibold text-gray-900">
+            {t.formSectionCustomer}
+          </h3>
         </div>
       )}
 
+      {/* Customer details */}
       <div className={`grid grid-cols-1 sm:grid-cols-2 ${gridGap}`}>
-        {inputField({ key: 'name', labelKey: 'labelFullName', placeholder: 'placeholderFullName', maxLength: 80, errorName: 'Name' })}
-        {inputField({ key: 'phone', labelKey: 'labelPhone', type: 'tel', placeholder: 'placeholderPhone', maxLength: 25, dir: 'ltr', errorName: 'Phone' })}
+        {inputField({
+          key: 'name',
+          labelKey: 'labelFullName',
+          placeholder: 'placeholderFullName',
+          maxLength: 80,
+          errorName: 'Name',
+        })}
+
+        {inputField({
+          key: 'phone',
+          labelKey: 'labelPhone',
+          type: 'tel',
+          placeholder: 'placeholderPhone',
+          maxLength: 25,
+          dir: 'ltr',
+          errorName: 'Phone',
+        })}
       </div>
 
       <div className={`grid grid-cols-1 sm:grid-cols-2 ${gridGap}`}>
-        {inputField({ key: 'location', labelKey: 'labelLocation', placeholder: 'placeholderLocation', maxLength: 120, errorName: 'Location' })}
+        {inputField({
+          key: 'location',
+          labelKey: 'labelLocation',
+          placeholder: 'placeholderLocation',
+          maxLength: 120,
+          errorName: 'Location',
+        })}
+
         <div>
-          <label htmlFor={id('PrefLang')} className={`block ${modal ? 'text-xs sm:text-sm mb-1' : 'text-sm mb-1.5'} font-semibold text-deepwine`}>{t.labelPrefLang}</label>
+          <label
+            htmlFor={id('PrefLang')}
+            className="block text-sm font-medium text-gray-800 mb-1.5"
+          >
+            {t.labelPrefLang}
+          </label>
+
           <select
             id={id('PrefLang')}
             name={modal ? undefined : 'prefLang'}
             value={values.preferredLanguage}
-            onChange={(event) => setValue('preferredLanguage', event.target.value)}
+            onChange={(event) =>
+              setValue('preferredLanguage', event.target.value)
+            }
             className={fieldStyles[size]}
           >
             <option value="English">English</option>
@@ -94,15 +193,24 @@ export default function BookingForm({ booking, modal = false }) {
         </div>
       </div>
 
+      {/* Service selection */}
       {!modal && (
         <>
-          <div className="border-b border-softpink pb-4 pt-2">
-            <h3 className="font-display text-2xl font-bold text-deepwine">{t.formSectionService}</h3>
+          <div className="pt-2 pb-4 border-b border-gray-200">
+            <h3 className="text-xl font-semibold text-gray-900">
+              {t.formSectionService}
+            </h3>
           </div>
+
           <div>
-            <label htmlFor="primaryServiceSelect" className="block text-sm font-semibold text-deepwine mb-1.5">
-              <span>{t.labelPrimaryService}</span> <span className="text-burgundy">*</span>
+            <label
+              htmlFor="primaryServiceSelect"
+              className="block text-sm font-medium text-gray-800 mb-1.5"
+            >
+              {t.labelPrimaryService}
+              <span className="text-burgundy ml-1">*</span>
             </label>
+
             <select
               id="primaryServiceSelect"
               name="primaryService"
@@ -115,37 +223,63 @@ export default function BookingForm({ booking, modal = false }) {
               className={fieldStyles.main}
             >
               <option value="">{t.selectServicePlaceholder}</option>
+
               {services.map((service) => (
                 <option key={service.id} value={service.id}>
                   {service.name[language]} — {translatedServicePrice(service)}
                 </option>
               ))}
             </select>
-            <ErrorMessage>{booking.fieldErrors.primaryService}</ErrorMessage>
+
+            <ErrorMessage>
+              {booking.fieldErrors.primaryService}
+            </ErrorMessage>
           </div>
+
           <div>
-            <div className="flex items-center justify-between mb-2">
-              <label className="block text-sm font-semibold text-deepwine">{t.labelAdditionalServices}</label>
-              {booking.extraServiceIds.filter((serviceId) => serviceId !== booking.primaryServiceId).length > 0 && (
-                <button id="clearExtrasBtn" type="button" onClick={booking.clearAdditionalServices} className="text-xs font-semibold text-burgundy hover:underline cursor-pointer">
+            <div className="flex items-center justify-between gap-3 mb-3">
+              <label className="text-sm font-medium text-gray-800">
+                {t.labelAdditionalServices}
+              </label>
+
+              {booking.extraServiceIds.filter(
+                (serviceId) => serviceId !== booking.primaryServiceId
+              ).length > 0 && (
+                <button
+                  id="clearExtrasBtn"
+                  type="button"
+                  onClick={booking.clearAdditionalServices}
+                  className="text-xs font-medium text-burgundy hover:underline"
+                >
                   {t.clearExtrasBtn}
                 </button>
               )}
             </div>
-            <div id="additionalServicesContainer" className="max-h-52 overflow-y-auto p-3 rounded-2xl bg-cream border border-champagne/50 grid grid-cols-1 sm:grid-cols-2 gap-2">
+
+            <div
+              id="additionalServicesContainer"
+              className="max-h-56 overflow-y-auto border border-gray-200 rounded-md divide-y divide-gray-100"
+            >
               {services.map((service) => (
-                <label key={service.id} className="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-softpink hover:border-burgundy/40 cursor-pointer transition-colors">
+                <label
+                  key={service.id}
+                  className="flex items-center gap-3 p-3 hover:bg-gray-50 cursor-pointer transition-colors"
+                >
                   <input
                     type="checkbox"
                     name="extraServices"
                     value={service.id}
                     checked={booking.extraServiceIds.includes(service.id)}
                     onChange={() => booking.toggleExtraService(service.id)}
-                    className="mt-0.5 w-4 h-4 rounded text-burgundy border-champagne focus:ring-burgundy"
+                    className="w-4 h-4 accent-burgundy"
                   />
-                  <span className="text-xs leading-snug">
-                    <span className="font-semibold text-deepwine block">{service.name[language]}</span>
-                    <span className="text-[11px] font-bold text-burgundy">{translatedServicePrice(service)}</span>
+
+                  <span className="flex-1 min-w-0 text-sm text-gray-800">
+                    {service.name[language]}
+                  </span>
+
+                  <span className="text-xs font-medium text-gray-600">
+                    {translatedServicePrice(service)}
                   </span>
                 </label>
               ))}
@@ -154,11 +288,17 @@ export default function BookingForm({ booking, modal = false }) {
         </>
       )}
 
+      {/* Appointment date and time */}
       <div className={`grid grid-cols-1 sm:grid-cols-2 ${gridGap}`}>
         <div>
-          <label htmlFor={id('ApptDate')} className={`block ${modal ? 'text-xs sm:text-sm mb-1' : 'text-sm mb-1.5'} font-semibold text-deepwine`}>
-            <span>{t.labelDate}</span> <span className="text-burgundy">*</span>
+          <label
+            htmlFor={id('ApptDate')}
+            className="block text-sm font-medium text-gray-800 mb-1.5"
+          >
+            {t.labelDate}
+            <span className="text-burgundy ml-1">*</span>
           </label>
+
           <input
             id={id('ApptDate')}
             name={modal ? undefined : 'apptDate'}
@@ -172,12 +312,19 @@ export default function BookingForm({ booking, modal = false }) {
             }}
             className={fieldStyles[size]}
           />
+
           <ErrorMessage>{error('Date')}</ErrorMessage>
         </div>
+
         <div>
-          <label htmlFor={id('ApptTime')} className={`block ${modal ? 'text-xs sm:text-sm mb-1' : 'text-sm mb-1.5'} font-semibold text-deepwine`}>
-            <span>{t.labelTime}</span> <span className="text-burgundy">*</span>
+          <label
+            htmlFor={id('ApptTime')}
+            className="block text-sm font-medium text-gray-800 mb-1.5"
+          >
+            {t.labelTime}
+            <span className="text-burgundy ml-1">*</span>
           </label>
+
           <select
             id={id('ApptTime')}
             name={modal ? undefined : 'apptTime'}
@@ -190,14 +337,27 @@ export default function BookingForm({ booking, modal = false }) {
             className={fieldStyles[size]}
           >
             <option value="">{t.selectTimePlaceholder}</option>
-            {t.timeSlots.map((slot) => <option key={slot} value={slot}>{slot}</option>)}
+
+            {t.timeSlots.map((slot) => (
+              <option key={slot} value={slot}>
+                {slot}
+              </option>
+            ))}
           </select>
+
           <ErrorMessage>{error('Time')}</ErrorMessage>
         </div>
       </div>
 
+      {/* Additional notes */}
       <div>
-        <label htmlFor={id('ApptNotes')} className={`block ${modal ? 'text-xs sm:text-sm mb-1' : 'text-sm mb-1.5'} font-semibold text-deepwine`}>{t.labelNotes}</label>
+        <label
+          htmlFor={id('ApptNotes')}
+          className="block text-sm font-medium text-gray-800 mb-1.5"
+        >
+          {t.labelNotes}
+        </label>
+
         <textarea
           id={id('ApptNotes')}
           name={modal ? undefined : 'apptNotes'}
@@ -206,21 +366,31 @@ export default function BookingForm({ booking, modal = false }) {
           value={values.notes}
           onChange={(event) => setValue('notes', event.target.value)}
           placeholder={t.placeholderNotes}
-          className={fieldStyles[size]}
+          className={`${fieldStyles[size]} resize-y`}
         />
       </div>
 
       {!modal && (
         <>
-          <p className="text-xs text-[#6B4255] leading-relaxed">{t.bookingPrivacyNotice}</p>
-          <button type="submit" className="w-full py-4 px-6 rounded-full text-base font-bold text-white bg-gradient-to-r from-burgundy via-deepwine to-burgundy hover:opacity-95 shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-3 border border-champagne/50 cursor-pointer">
+          <p className="text-xs leading-relaxed text-gray-500">
+            {t.bookingPrivacyNotice}
+          </p>
+
+          <button
+            type="submit"
+            className="w-full min-h-12 px-6 py-3 rounded-md bg-[#25D366] hover:bg-[#1EBE5D] text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-3 transition-colors focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2"
+          >
             <WhatsappIcon />
             <span>{t.submitBookingBtn}</span>
           </button>
         </>
       )}
+
       {modal && (
-        <button type="submit" className="w-full py-3.5 px-6 rounded-full text-sm sm:text-base font-bold text-white bg-gradient-to-r from-burgundy via-deepwine to-burgundy hover:opacity-95 shadow-lg transition-all flex items-center justify-center gap-2.5 border border-champagne/50 cursor-pointer">
+        <button
+          type="submit"
+          className="w-full min-h-11 px-5 py-3 rounded-md bg-[#25D366] hover:bg-[#1EBE5D] text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-colors focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2"
+        >
           <WhatsappIcon />
           <span>{t.modalSubmitBookingBtn}</span>
         </button>
