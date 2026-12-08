@@ -1,28 +1,52 @@
 export default function Contact({ t }) {
   return (
-    <section id="contact" className="py-14 sm:py-20 bg-white border-t border-softpink">
+    <section id="contact" className="py-16 sm:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-[2rem] bg-gradient-to-r from-burgundy via-deepwine to-luxuryDark text-white p-8 sm:p-12 shadow-2xl border border-champagne/40 relative overflow-hidden">
-          <div className="pointer-events-none absolute -top-20 -end-20 w-72 h-72 rounded-full bg-champagne/15 blur-2xl" />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative">
-            <div className="lg:col-span-8">
-              <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-champagne mb-2">{t.contactEyebrow}</span>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mb-3">{t.contactHeading}</h2>
-              <p className="text-sm sm:text-base text-softpink/90 max-w-2xl leading-relaxed">{t.contactSubheading}</p>
+        <div className="bg-[#1C0811] rounded-3xl px-6 py-12 sm:px-12 sm:py-14 lg:px-16 border border-[#3A202A]">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-10">
+
+            {/* Contact Content */}
+            <div className="max-w-2xl text-center lg:text-left">
+              <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-champagne mb-4">
+                {t.contactEyebrow}
+              </span>
+
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-5">
+                {t.contactHeading}
+              </h2>
+
+              <p className="text-sm sm:text-base text-[#D8C5CC] leading-relaxed max-w-xl mx-auto lg:mx-0">
+                {t.contactSubheading}
+              </p>
             </div>
-            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3">
+
+            {/* Contact Action */}
+            <div className="flex flex-col items-center lg:items-end gap-5 shrink-0 w-full lg:w-auto">
+
               <a
                 href="https://wa.me/971501172954?text=Hello%20Amarah%20Beauty%20Salon!%20I%20would%20like%20to%20inquire%20about%20your%20home%20beauty%20services."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-base shadow-lg transition-all"
+                className="inline-flex items-center justify-center gap-3 w-full sm:w-auto px-8 py-4 rounded-full bg-[#25D366] text-white font-semibold text-sm sm:text-base hover:bg-[#20BD5A] transition-colors duration-200"
               >
                 <WhatsappIcon />
                 <span>{t.contactWhatsappCta}</span>
               </a>
-              <span className="text-sm font-semibold text-champagneLight text-center lg:text-end">
-                {t.contactPhoneLabel}: <span dir="ltr">+971 50 117 2954</span>
-              </span>
+
+              <div className="text-center lg:text-right">
+                <p className="text-xs uppercase tracking-wider text-[#BCA5AE] mb-2">
+                  {t.contactPhoneLabel}
+                </p>
+
+                <a
+                  href="tel:+971501172954"
+                  dir="ltr"
+                  className="text-base font-semibold text-champagneLight hover:text-white transition-colors"
+                >
+                  +971 50 117 2954
+                </a>
+              </div>
+
             </div>
           </div>
         </div>
