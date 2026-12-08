@@ -52,7 +52,7 @@ export default function ServiceCard({ service, selected, onToggle, onBook }) {
         <button
           type="button"
           onClick={onBook}
-          className="py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-deepwine text-white border border-burgundy/20 transition-all shrink-0 cursor-pointer"
+          className="py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold  bg-burgundy text-white border hover:bg-deepwine transition-colors duration-200 shrink-0 cursor-pointer"
         >
           {t.bookThisServiceBtn}
         </button>
