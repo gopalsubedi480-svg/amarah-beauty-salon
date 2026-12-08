@@ -1,6 +1,6 @@
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import BookingForm from './BookingForm.jsx';
-import MessagingCard from './MessagingCard.jsx';
+
 
 export default function BookingSection({ booking }) {
   const { t } = useLanguage();
@@ -43,7 +43,7 @@ export default function BookingSection({ booking }) {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <BookingForm booking={booking} />
-          <MessagingCard />
+          
         </div>
       </div>
     </section>
