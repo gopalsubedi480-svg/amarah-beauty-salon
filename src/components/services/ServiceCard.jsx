@@ -20,7 +20,7 @@ export default function ServiceCard({ service, selected, onToggle, onBook }) {
             alt={name}
             loading="lazy"
             onError={(event) => { event.currentTarget.src = 'https://placehold.co/600x400/FBE5EC/850B3D?text=Amarah+Beauty'; }}
-            className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
+            className="w-full h-full object-cover object-center"
           />
           <div className="absolute top-3.5 end-3.5">
             <span className={`inline-block px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold ${badgeClass}`}>{price}</span>
