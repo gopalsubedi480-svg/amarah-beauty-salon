@@ -35,7 +35,7 @@ function BookingModal({ booking }) {
               <span className="text-xs font-bold uppercase tracking-wider text-burgundy">{t.summarySelectedLabel}</span>
               <button type="button" onClick={booking.closeBookingModal} className="text-xs font-semibold text-burgundy underline cursor-pointer">{t.modifyServicesBtn}</button>
             </div>
-            <SelectedServices services={booking.cardServices} variant="modal" />
+            <SelectedServices services={booking.cardServices} />
             <div className="pt-2.5 border-t border-champagne/40 flex items-baseline justify-between gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-deepwine">{t.estimatedTotalLabel}</span>
               <span id="modalEstimatedTotal" className="font-display text-xl sm:text-2xl font-bold text-burgundy">{estimate.total}</span>

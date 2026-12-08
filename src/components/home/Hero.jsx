@@ -71,35 +71,37 @@ export default function Hero({ t, onNavigate }) {
             />
 
             {/* Subtle image caption */}
-            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/55 to-transparent px-7 sm:px-12 py-9">
+ 
+{/* Image Caption and View Prices */}
+<div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/80 via-black/35 to-transparent px-7 sm:px-12 py-9">
 
-              <div className="flex items-end justify-between gap-5 text-white">
+  <div className="flex items-end justify-between gap-5 text-white">
 
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.3em] text-white/75 mb-2">
-                    {t.heroCardTag}
-                  </p>
+    <div>
+      <p className="text-[10px] uppercase tracking-[0.3em] text-white/80 mb-2">
+        {t.heroCardTag || 'SIGNATURE HOME PACKAGES'}
+      </p>
 
-                  <h2 className="font-display text-2xl sm:text-3xl font-normal">
-                    {t.heroCardTitle}
-                  </h2>
+      <h2 className="font-display text-2xl sm:text-3xl font-normal">
+        {t.heroCardTitle || 'Kera Magic & Hair Specials'}
+      </h2>
 
-                  <p className="text-sm text-white/80 mt-1">
-                    {t.heroCardSub}
-                  </p>
-                </div>
+      <p className="text-sm text-white/85 mt-1">
+        {t.heroCardSub || 'Starting from AED 50 • Direct WhatsApp App Booking'}
+      </p>
+    </div>
 
-                <a
-                  href="#services"
-                  onClick={() => onNavigate('home', 'services')}
-                  className="hidden sm:inline-block text-sm border-b border-white/70 pb-2 hover:border-champagne transition-colors"
-                >
-                  {t.heroCardBtn}
-                </a>
+    <a
+      href="#services"
+      onClick={() => onNavigate('home', 'services')}
+      className="shrink-0 text-sm text-white border-b border-white/80 pb-2 hover:border-champagne hover:text-champagne transition-colors"
+    >
+      {t.heroCardBtn || 'View Prices'}
+    </a>
 
-              </div>
+  </div>
+</div>
 
-            </div>
 
           </div>
 
@@ -109,4 +111,3 @@ export default function Hero({ t, onNavigate }) {
     </section>
   );
 }
-

@@ -21,7 +21,7 @@ export default function BookingSuccessModal({ isOpen, onDismiss, whatsappUrl }) 
         <p className="text-sm sm:text-base text-[#4E2A3A] leading-relaxed">{t.returnPopupBody}</p>
         <div className="flex flex-col gap-2.5 pt-1">
           <a id="returnReopenLink" href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="w-full py-3 px-6 rounded-full text-sm font-bold text-white bg-[#25D366] hover:bg-[#1EBE5D] shadow-md transition-colors">
-            <span>{t.openWhatsappAgainBtn}</span>
+            <span>{t.returnToWhatsAppBtn}</span>
           </a>
           <button type="button" onClick={onDismiss} className="w-full py-3 px-6 rounded-full text-sm font-bold text-white bg-gradient-to-r from-burgundy to-deepwine hover:opacity-95 shadow-md transition-all cursor-pointer">
             {t.returnPopupBtn}

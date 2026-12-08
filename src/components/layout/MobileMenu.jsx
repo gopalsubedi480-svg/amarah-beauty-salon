@@ -42,7 +42,7 @@ export default function MobileMenu({ t, isOpen, onClose, onNavigate }) {
           rel="noopener noreferrer"
           className="w-full text-center py-2.5 rounded-full font-semibold text-burgundy bg-softpink/80 border border-champagne/50"
         >
-          WhatsApp: +971 50 117 2954
+          {t.mobileWhatsappCta}: <span dir="ltr">+971 50 117 2954</span>
         </a>
       </div>
     </div>

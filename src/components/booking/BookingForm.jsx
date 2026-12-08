@@ -222,7 +222,7 @@ export default function BookingForm({ booking, modal = false }) {
       {modal && (
         <button type="submit" className="w-full py-3.5 px-6 rounded-full text-sm sm:text-base font-bold text-white bg-gradient-to-r from-burgundy via-deepwine to-burgundy hover:opacity-95 shadow-lg transition-all flex items-center justify-center gap-2.5 border border-champagne/50 cursor-pointer">
           <WhatsappIcon />
-          <span>{t.submitBookingBtn}</span>
+          <span>{t.modalSubmitBookingBtn}</span>
         </button>
       )}
     </form>
